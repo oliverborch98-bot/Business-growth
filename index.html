@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Online Klient Kickstart - Din Portal</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+    * { font-family: 'Inter', sans-serif; }
+    .sidebar-item.active { background: #f1f5f9; color: #0f172a; font-weight: 600; }
+    .module-card:hover { transform: translateY(-2px); }
+    .page { display: none; }
+    .page.active { display: block; }
+    .check-item:hover { background: #f8fafc; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900">
+
+  <div class="flex min-h-screen">
+    <!-- Sidebar -->
+    <aside class="w-64 bg-white border-r border-slate-200 fixed h-full">
+      <div class="p-6 border-b border-slate-100">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 bg-gradient-to-br from-violet-500 to-indigo-500 rounded-xl flex items-center justify-center">
+            <span class="text-white font-bold">OK</span>
+          </div>
+          <div>
+            <div class="font-semibold text-sm">Online Klient</div>
+            <div class="text-xs text-slate-500">Kickstart</div>
+          </div>
+        </div>
+      </div>
+
+      <nav class="p-4 space-y-1">
+        <a href="#" onclick="showPage('velkommen')" class="sidebar-item active flex items-center gap-3 px-4 py-3 rounded-xl text-slate-600 hover:bg-slate-50 transition-colors" data-page="velkommen">
+          <span>🏠</span>
+          <span>Velkommen</span>
+        </a>
+        <a href="#" onclick="showPage('moduler')" class="sidebar-item flex items-center gap-3 px-4 py-3 rounded-xl text-slate-600 hover:bg-slate-50 transition-colors" data-page="moduler">
+          <span>📚</span>
+          <span>Uge 1-6 Moduler</span>
+        </a>
+        <a href="#" onclick="showPage('progress')" class="sidebar-item flex items-center gap-3 px-4 py-3 rounded-xl text-slate-600 hover:bg-slate-50 transition-colors" data-page="progress">
+          <span>📈</span>
+          <span>Min progress</span>
+        </a>
+        <a href="#" onclick="showPage('ressourcer')" class="sidebar-item flex items-center gap-3 px-4 py-3 rounded-xl text-slate-600 hover:bg-slate-50 transition-colors" data-page="ressourcer">
+          <span>📁</span>
+          <span>Ressourcer</span>
+        </a>
+        <a href="#" onclick="showPage('spoergsmaal')" class="sidebar-item flex items-center gap-3 px-4 py-3 rounded-xl text-slate-600 hover:bg-slate-50 transition-colors" data-page="spoergsmaal">
+          <span>💬</span>
+          <span>Spørgsmål</span>
+        </a>
+      </nav>
+
+      <div class="absolute bottom-0 left-0 right-0 p-4 border-t border-slate-100">
+        <div class="bg-slate-50 rounded-xl p-4">
+          <div class="text-sm font-medium mb-1">Brug for hjælp?</div>
+          <div class="text-xs text-slate-500 mb-3">Skriv til mig på WhatsApp</div>
+          <button class="w-full bg-green-500 text-white py-2 rounded-lg text-sm font-medium hover:bg-green-600 transition-colors">
+            💬 Skriv på WhatsApp
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="ml-64 flex-1 p-8">
+
+      <!-- VELKOMMEN PAGE -->
+      <div id="page-velkommen" class="page active">
+        <div class="max-w-4xl">
+          <!-- Header -->
+          <div class="bg-gradient-to-r from-violet-500 to-indigo-500 rounded-2xl p-8 text-white mb-8">
+            <div class="text-sm font-medium opacity-80 mb-2">Velkommen til</div>
+            <h1 class="text-3xl font-bold mb-2">Online Klient Kickstart 🚀</h1>
+            <p class="opacity-90">Dit 6-ugers program til at få dine første online kunder</p>
+          </div>
+
+          <!-- Quick Stats -->
+          <div class="grid grid-cols-3 gap-4 mb-8">
+            <div class="bg-white rounded-xl p-6 border border-slate-200">
+              <div class="text-3xl font-bold text-violet-600">Uge 2</div>
+              <div class="text-slate-500 text-sm">Nuværende uge</div>
+            </div>
+            <div class="bg-white rounded-xl p-6 border border-slate-200">
+              <div class="text-3xl font-bold text-emerald-600">67%</div>
+              <div class="text-slate-500 text-sm">Tasks completed</div>
+            </div>
+            <div class="bg-white rounded-xl p-6 border border-slate-200">
+              <div class="text-3xl font-bold text-amber-600">Torsdag</div>
+              <div class="text-slate-500 text-sm">Næste call</div>
+            </div>
+          </div>
+
+          <!-- What to do now -->
+          <div class="bg-white rounded-xl p-6 border border-slate-200 mb-8">
+            <h2 class="font-semibold text-lg mb-4">⚡ Hvad du skal gøre nu</h2>
+            <div class="space-y-3">
+              <label class="check-item flex items-center gap-3 p-3 rounded-lg cursor-pointer">
+                <input type="checkbox" class="w-5 h-5 rounded border-slate-300 text-violet-600 focus:ring-violet-500">
+                <span>Udfyld "Ideel Kunde Avatar" template</span>
+              </label>
+              <label class="check-item flex items-center gap-3 p-3 rounded-lg cursor-pointer">
+                <input type="checkbox" class="w-5 h-5 rounded border-slate-300 text-violet-600 focus:ring-violet-500">
+                <span>Skriv 3 versioner af din one-liner</span>
+              </label>
+              <label class="check-item flex items-center gap-3 p-3 rounded-lg cursor-pointer">
+                <input type="checkbox" class="w-5 h-5 rounded border-slate-300 text-violet-600 focus:ring-violet-500" checked>
+                <span class="line-through text-slate-400">Udfyld intake-formularen</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Program overview -->
+          <div class="bg-white rounded-xl p-6 border border-slate-200">
+            <h2 class="font-semibold text-lg mb-4">📅 Program-overblik</h2>
+            <div class="space-y-3">
+              <div class="flex items-center gap-4">
+                <div class="w-8 h-8 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center text-sm font-medium">✓</div>
+                <div class="flex-1">
+                  <div class="font-medium">Uge 1: Fundament & Niche</div>
+                  <div class="text-sm text-slate-500">Afklaring af ideel kunde og tilbud</div>
+                </div>
+                <span class="text-xs bg-emerald-100 text-emerald-600 px-2 py-1 rounded-full">Completed</span>
+              </div>
+              <div class="flex items-center gap-4">
+                <div class="w-8 h-8 bg-violet-100 text-violet-600 rounded-full flex items-center justify-center text-sm font-medium">2</div>
+                <div class="flex-1">
+                  <div class="font-medium">Uge 2: Tilbud & Prissætning</div>
+                  <div class="text-sm text-slate-500">Byg dit tilbud og sæt din pris</div>
+                </div>
+                <span class="text-xs bg-violet-100 text-violet-600 px-2 py-1 rounded-full">I gang</span>
+              </div>
+              <div class="flex items-center gap-4">
+                <div class="w-8 h-8 bg-slate-100 text-slate-400 rounded-full flex items-center justify-center text-sm font-medium">3</div>
+                <div class="flex-1">
+                  <div class="font-medium text-slate-400">Uge 3: Content & Synlighed</div>
+                  <div class="text-sm text-slate-400">Content-strategi og profil-optimering</div>
+                </div>
+                <span class="text-xs bg-slate-100 text-slate-400 px-2 py-1 rounded-full">Låst</span>
+              </div>
+              <div class="flex items-center gap-4">
+                <div class="w-8 h-8 bg-slate-100 text-slate-400 rounded-full flex items-center justify-center text-sm font-medium">4</div>
+                <div class="flex-1">
+                  <div class="font-medium text-slate-400">Uge 4: Outreach & Leads</div>
+                  <div class="text-sm text-slate-400">Generér leads og start samtaler</div>
+                </div>
+                <span class="text-xs bg-slate-100 text-slate-400 px-2 py-1 rounded-full">Låst</span>
+              </div>
+              <div class="flex items-center gap-4">
+                <div class="w-8 h-8 bg-slate-100 text-slate-400 rounded-full flex items-center justify-center text-sm font-medium">5</div>
+                <div class="flex-1">
+                  <div class="font-medium text-slate-400">Uge 5: Salg & Samtaler</div>
+                  <div class="text-sm text-slate-400">Lær at lukke salg</div>
+                </div>
+                <span class="text-xs bg-slate-100 text-slate-400 px-2 py-1 rounded-full">Låst</span>
+              </div>
+              <div class="flex items-center gap-4">
+                <div class="w-8 h-8 bg-slate-100 text-slate-400 rounded-full flex items-center justify-center text-sm font-medium">6</div>
+                <div class="flex-1">
+                  <div class="font-medium text-slate-400">Uge 6: Launch & Næste skridt</div>
+                  <div class="text-sm text-slate-400">Din første kunde og fremtidsplan</div>
+                </div>
+                <span class="text-xs bg-slate-100 text-slate-400 px-2 py-1 rounded-full">Låst</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- MODULER PAGE -->
+      <div id="page-moduler" class="page">
+        <div class="max-w-4xl">
+          <h1 class="text-2xl font-bold mb-2">📚 Uge 1-6 Moduler</h1>
+          <p class="text-slate-600 mb-8">Klik på et modul for at se indhold og opgaver</p>
+
+          <div class="space-y-4">
+            <!-- Modul 1 -->
+            <div class="module-card bg-white rounded-xl border border-slate-200 overflow-hidden transition-all cursor-pointer" onclick="toggleModule(this)">
+              <div class="p-6 flex items-center gap-4">
+                <div class="w-12 h-12 bg-emerald-100 rounded-xl flex items-center justify-center">
+                  <span class="text-emerald-600 text-xl">✓</span>
+                </div>
+                <div class="flex-1">
+                  <h3 class="font-semibold">Uge 1: Fundament & Niche</h3>
+                  <p class="text-sm text-slate-500">Afklaring af ideel kunde og tilbud</p>
+                </div>
+                <span class="text-xs bg-emerald-100 text-emerald-600 px-3 py-1 rounded-full">Completed</span>
+                <svg class="w-5 h-5 text-slate-400 module-arrow transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                </svg>
+              </div>
+              <div class="module-content hidden border-t border-slate-100 p-6 bg-slate-50">
+                <div class="grid md:grid-cols-2 gap-6">
+                  <div>
+                    <h4 class="font-medium mb-3">📹 Call optagelse</h4>
+                    <a href="#" class="block bg-white rounded-lg p-4 border border-slate-200 hover:border-violet-300 transition-colors">
+                      <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 bg-red-100 rounded-lg flex items-center justify-center">▶️</div>
+                        <div>
+                          <div class="font-medium text-sm">Call 1 - Fundament</div>
+                          <div class="text-xs text-slate-500">45 min</div>
+                        </div>
+                      </div>
+                    </a>
+                  </div>
+                  <div>
+                    <h4 class="font-medium mb-3">✅ Homework</h4>
+                    <div class="space-y-2">
+                      <label class="flex items-center gap-2 text-sm">
+                        <input type="checkbox" checked class="rounded border-slate-300 text-emerald-600">
+                        <span class="line-through text-slate-400">Udfyld Ideel Kunde Avatar</span>
+                      </label>
+                      <label class="flex items-center gap-2 text-sm">
+                        <input type="checkbox" checked class="rounded border-slate-300 text-emerald-600">
+                        <span class="line-through text-slate-400">Skriv 3 one-liner versioner</span>
+                      </label>
+                      <label class="flex items-center gap-2 text-sm">
+                        <input type="checkbox" checked class="rounded border-slate-300 text-emerald-600">
+                        <span class="line-through text-slate-400">Research 10 konkurrenter</span>
+                      </label>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Modul 2 -->
+            <div class="module-card bg-white rounded-xl border-2 border-violet-300 overflow-hidden transition-all cursor-pointer" onclick="toggleModule(this)">
+              <div class="p-6 flex items-center gap-4">
+                <div class="w-12 h-12 bg-violet-100 rounded-xl flex items-center justify-center">
+                  <span class="text-violet-600 font-bold">2</span>
+                </div>
+                <div class="flex-1">
+                  <h3 class="font-semibold">Uge 2: Tilbud & Prissætning</h3>
+                  <p class="text-sm text-slate-500">Byg dit tilbud og sæt din pris</p>
+                </div>
+                <span class="text-xs bg-violet-100 text-violet-600 px-3 py-1 rounded-full">I gang</span>
+                <svg class="w-5 h-5 text-slate-400 module-arrow transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                </svg>
+              </div>
+              <div class="module-content hidden border-t border-slate-100 p-6 bg-slate-50">
+                <div class="grid md:grid-cols-2 gap-6">
+                  <div>
+                    <h4 class="font-medium mb-3">📹 Materialer</h4>
+                    <div class="space-y-2">
+                      <a href="#" class="block bg-white rounded-lg p-3 border border-slate-200 hover:border-violet-300 transition-colors text-sm">
+                        📄 Tilbuds-template
+                      </a>
+                      <a href="#" class="block bg-white rounded-lg p-3 border border-slate-200 hover:border-violet-300 transition-colors text-sm">
+                        💰 Prissætnings-guide
+                      </a>
+                      <a href="#" class="block bg-white rounded-lg p-3 border border-slate-200 hover:border-violet-300 transition-colors text-sm">
+                        🌐 Salgsside-skabelon (Carrd)
+                      </a>
+                    </div>
+                  </div>
+                  <div>
+                    <h4 class="font-medium mb-3">✅ Homework</h4>
+                    <div class="space-y-2">
+                      <label class="flex items-center gap-2 text-sm">
+                        <input type="checkbox" class="rounded border-slate-300 text-violet-600">
+                        <span>Færdiggør tilbuds-dokument</span>
+                      </label>
+                      <label class="flex items-center gap-2 text-sm">
+                        <input type="checkbox" class="rounded border-slate-300 text-violet-600">
+                        <span>Lav simpel salgsside</span>
+                      </label>
+                      <label class="flex items-center gap-2 text-sm">
+                        <input type="checkbox" class="rounded border-slate-300 text-violet-600">
+                        <span>Skriv 5 pain points</span>
+                      </label>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Modul 3-6 (låst) -->
+            <div class="bg-white rounded-xl border border-slate-200 p-6 flex items-center gap-4 opacity-50">
+              <div class="w-12 h-12 bg-slate-100 rounded-xl flex items-center justify-center">
+                <span class="text-slate-400">🔒</span>
+              </div>
+              <div class="flex-1">
+                <h3 class="font-semibold text-slate-400">Uge 3: Content & Synlighed</h3>
+                <p class="text-sm text-slate-400">Låses op når uge 2 er færdig</p>
+              </div>
+            </div>
+
+            <div class="bg-white rounded-xl border border-slate-200 p-6 flex items-center gap-4 opacity-50">
+              <div class="w-12 h-12 bg-slate-100 rounded-xl flex items-center justify-center">
+                <span class="text-slate-400">🔒</span>
+              </div>
+              <div class="flex-1">
+                <h3 class="font-semibold text-slate-400">Uge 4: Outreach & Leads</h3>
+                <p class="text-sm text-slate-400">Låses op når uge 3 er færdig</p>
+              </div>
+            </div>
+
+            <div class="bg-white rounded-xl border border-slate-200 p-6 flex items-center gap-4 opacity-50">
+              <div class="w-12 h-12 bg-slate-100 rounded-xl flex items-center justify-center">
+                <span class="text-slate-400">🔒</span>
+              </div>
+              <div class="flex-1">
+                <h3 class="font-semibold text-slate-400">Uge 5: Salg & Samtaler</h3>
+                <p class="text-sm text-slate-400">Låses op når uge 4 er færdig</p>
+              </div>
+            </div>
+
+            <div class="bg-white rounded-xl border border-slate-200 p-6 flex items-center gap-4 opacity-50">
+              <div class="w-12 h-12 bg-slate-100 rounded-xl flex items-center justify-center">
+                <span class="text-slate-400">🔒</span>
+              </div>
+              <div class="flex-1">
+                <h3 class="font-semibold text-slate-400">Uge 6: Launch & Næste skridt</h3>
+                <p class="text-sm text-slate-400">Låses op når uge 5 er færdig</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PROGRESS PAGE -->
+      <div id="page-progress" class="page">
+        <div class="max-w-4xl">
+          <h1 class="text-2xl font-bold mb-2">📈 Min progress</h1>
+          <p class="text-slate-600 mb-8">Track dine resultater og milepæle</p>
+
+          <!-- Progress bars -->
+          <div class="bg-white rounded-xl p-6 border border-slate-200 mb-6">
+            <h3 class="font-semibold mb-4">Overordnet fremskridt</h3>
+            <div class="space-y-4">
+              <div>
+                <div class="flex justify-between text-sm mb-1">
+                  <span>Program completion</span>
+                  <span class="font-medium">33%</span>
+                </div>
+                <div class="h-3 bg-slate-100 rounded-full overflow-hidden">
+                  <div class="h-full bg-gradient-to-r from-violet-500 to-indigo-500 rounded-full" style="width: 33%"></div>
+                </div>
+              </div>
+              <div>
+                <div class="flex justify-between text-sm mb-1">
+                  <span>Homework completed</span>
+                  <span class="font-medium">67%</span>
+                </div>
+                <div class="h-3 bg-slate-100 rounded-full overflow-hidden">
+                  <div class="h-full bg-emerald-500 rounded-full" style="width: 67%"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Metrics tracker -->
+          <div class="bg-white rounded-xl p-6 border border-slate-200 mb-6">
+            <h3 class="font-semibold mb-4">Mine tal</h3>
+            <div class="overflow-x-auto">
+              <table class="w-full text-sm">
+                <thead>
+                  <tr class="border-b border-slate-100">
+                    <th class="text-left py-3 font-medium">Metric</th>
+                    <th class="text-center py-3 font-medium">Start</th>
+                    <th class="text-center py-3 font-medium">Uge 1</th>
+                    <th class="text-center py-3 font-medium">Uge 2</th>
+                    <th class="text-center py-3 font-medium">Uge 3</th>
+                    <th class="text-center py-3 font-medium">Uge 4</th>
+                    <th class="text-center py-3 font-medium">Uge 5</th>
+                    <th class="text-center py-3 font-medium">Uge 6</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="border-b border-slate-50">
+                    <td class="py-3">Følgere</td>
+                    <td class="text-center py-3">847</td>
+                    <td class="text-center py-3">862</td>
+                    <td class="text-center py-3 bg-violet-50 font-medium">891</td>
+                    <td class="text-center py-3 text-slate-300">-</td>
+                    <td class="text-center py-3 text-slate-300">-</td>
+                    <td class="text-center py-3 text-slate-300">-</td>
+                    <td class="text-center py-3 text-slate-300">-</td>
+                  </tr>
+                  <tr class="border-b border-slate-50">
+                    <td class="py-3">Posts denne uge</td>
+                    <td class="text-center py-3">1</td>
+                    <td class="text-center py-3">3</td>
+                    <td class="text-center py-3 bg-violet-50 font-medium">4</td>
+                    <td class="text-center py-3 text-slate-300">-</td>
+                    <td class="text-center py-3 text-slate-300">-</td>
+                    <td class="text-center py-3 text-slate-300">-</td>
+                    <td class="text-center py-3 text-slate-300">-</td>
+                  </tr>
+                  <tr class="border-b border-slate-50">
+                    <td class="py-3">DMs sendt</td>
+                    <td class="text-center py-3">0</td>
+                    <td class="text-center py-3">0</td>
+                    <td class="text-center py-3 bg-violet-50 font-medium">5</td>
+                    <td class="text-center py-3 text-slate-300">-</td>
+                    <td class="text-center py-3 text-slate-300">-</td>
+                    <td class="text-center py-3 text-slate-300">-</td>
+                    <td class="text-center py-3 text-slate-300">-</td>
+                  </tr>
+                  <tr class="border-b border-slate-50">
+                    <td class="py-3">Samtaler booket</td>
+                    <td class="text-center py-3">0</td>
+                    <td class="text-center py-3">0</td>
+                    <td class="text-center py-3 bg-violet-50 font-medium">0</td>
+                    <td class="text-center py-3 text-slate-300">-</td>
+                    <td class="text-center py-3 text-slate-300">-</td>
+                    <td class="text-center py-3 text-slate-300">-</td>
+                    <td class="text-center py-3 text-slate-300">-</td>
+                  </tr>
+                  <tr>
+                    <td class="py-3">Salg lukket</td>
+                    <td class="text-center py-3">0</td>
+                    <td class="text-center py-3">0</td>
+                    <td class="text-center py-3 bg-violet-50 font-medium">0</td>
+                    <td class="text-center py-3 text-slate-300">-</td>
+                    <td class="text-center py-3 text-slate-300">-</td>
+                    <td class="text-center py-3 text-slate-300">-</td>
+                    <td class="text-center py-3 text-slate-300">-</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Milestones -->
+          <div class="bg-white rounded-xl p-6 border border-slate-200">
+            <h3 class="font-semibold mb-4">🎯 Milepæle</h3>
+            <div class="space-y-3">
+              <div class="flex items-center gap-3 p-3 bg-emerald-50 rounded-lg border border-emerald-200">
+                <span class="text-xl">✅</span>
+                <div class="flex-1">
+                  <div class="font-medium text-emerald-800">Defineret min ideelle kunde</div>
+                  <div class="text-sm text-emerald-600">Uge 1</div>
+                </div>
+              </div>
+              <div class="flex items-center gap-3 p-3 bg-emerald-50 rounded-lg border border-emerald-200">
+                <span class="text-xl">✅</span>
+                <div class="flex-1">
+                  <div class="font-medium text-emerald-800">Skrevet min one-liner</div>
+                  <div class="text-sm text-emerald-600">Uge 1</div>
+                </div>
+              </div>
+              <div class="flex items-center gap-3 p-3 bg-violet-50 rounded-lg border border-violet-200">
+                <span class="text-xl">🔄</span>
+                <div class="flex-1">
+                  <div class="font-medium text-violet-800">Færdiggjort mit tilbud</div>
+                  <div class="text-sm text-violet-600">I gang...</div>
+                </div>
+              </div>
+              <div class="flex items-center gap-3 p-3 bg-slate-50 rounded-lg border border-slate-200">
+                <span class="text-xl">⏳</span>
+                <div class="flex-1">
+                  <div class="font-medium text-slate-500">Sendt 20 DMs</div>
+                  <div class="text-sm text-slate-400">Kommer i uge 4</div>
+                </div>
+              </div>
+              <div class="flex items-center gap-3 p-3 bg-slate-50 rounded-lg border border-slate-200">
+                <span class="text-xl">⏳</span>
+                <div class="flex-1">
+                  <div class="font-medium text-slate-500">Booket første salgssamtale</div>
+                  <div class="text-sm text-slate-400">Kommer i uge 5</div>
+                </div>
+              </div>
+              <div class="flex items-center gap-3 p-3 bg-slate-50 rounded-lg border border-slate-200">
+                <span class="text-xl">🏆</span>
+                <div class="flex-1">
+                  <div class="font-medium text-slate-500">Lukket første kunde!</div>
+                  <div class="text-sm text-slate-400">Målet for programmet</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- RESSOURCER PAGE -->
+      <div id="page-ressourcer" class="page">
+        <div class="max-w-4xl">
+          <h1 class="text-2xl font-bold mb-2">📁 Ressourcer</h1>
+          <p class="text-slate-600 mb-8">Alle templates, guides og værktøjer samlet ét sted</p>
+
+          <div class="grid md:grid-cols-2 gap-6">
+            <!-- Templates -->
+            <div class="bg-white rounded-xl p-6 border border-slate-200">
+              <h3 class="font-semibold mb-4">📝 Templates</h3>
+              <div class="space-y-2">
+                <a href="#" class="flex items-center gap-3 p-3 rounded-lg hover:bg-slate-50 transition-colors">
+                  <span class="text-xl">👤</span>
+                  <div>
+                    <div class="font-medium text-sm">Ideel Kunde Avatar</div>
+                    <div class="text-xs text-slate-500">Notion template</div>
+                  </div>
+                </a>
+                <a href="#" class="flex items-center gap-3 p-3 rounded-lg hover:bg-slate-50 transition-colors">
+                  <span class="text-xl">📦</span>
+                  <div>
+                    <div class="font-medium text-sm">Tilbuds-template</div>
+                    <div class="text-xs text-slate-500">Google Doc</div>
+                  </div>
+                </a>
+                <a href="#" class="flex items-center gap-3 p-3 rounded-lg hover:bg-slate-50 transition-colors">
+                  <span class="text-xl">💬</span>
+                  <div>
+                    <div class="font-medium text-sm">DM Scripts</div>
+                    <div class="text-xs text-slate-500">3 varianter</div>
+                  </div>
+                </a>
+                <a href="#" class="flex items-center gap-3 p-3 rounded-lg hover:bg-slate-50 transition-colors">
+                  <span class="text-xl">🎯</span>
+                  <div>
+                    <div class="font-medium text-sm">Salgssamtale-script</div>
+                    <div class="text-xs text-slate-500">30 min struktur</div>
+                  </div>
+                </a>
+              </div>
+            </div>
+
+            <!-- Guides -->
+            <div class="bg-white rounded-xl p-6 border border-slate-200">
+              <h3 class="font-semibold mb-4">📚 Guides</h3>
+              <div class="space-y-2">
+                <a href="#" class="flex items-center gap-3 p-3 rounded-lg hover:bg-slate-50 transition-colors">
+                  <span class="text-xl">💰</span>
+                  <div>
+                    <div class="font-medium text-sm">Prissætnings-guide</div>
+                    <div class="text-xs text-slate-500">Hvordan sætter du din pris</div>
+                  </div>
+                </a>
+                <a href="#" class="flex items-center gap-3 p-3 rounded-lg hover:bg-slate-50 transition-colors">
+                  <span class="text-xl">📱</span>
+                  <div>
+                    <div class="font-medium text-sm">Instagram Bio Formel</div>
+                    <div class="text-xs text-slate-500">Den perfekte bio</div>
+                  </div>
+                </a>
+                <a href="#" class="flex items-center gap-3 p-3 rounded-lg hover:bg-slate-50 transition-colors">
+                  <span class="text-xl">🎬</span>
+                  <div>
+                    <div class="font-medium text-sm">Reels der konverterer</div>
+                    <div class="text-xs text-slate-500">Video guide</div>
+                  </div>
+                </a>
+                <a href="#" class="flex items-center gap-3 p-3 rounded-lg hover:bg-slate-50 transition-colors">
+                  <span class="text-xl">🚫</span>
+                  <div>
+                    <div class="font-medium text-sm">Indvendings-håndtering</div>
+                    <div class="text-xs text-slate-500">Svar på "det er for dyrt"</div>
+                  </div>
+                </a>
+              </div>
+            </div>
+
+            <!-- Tools -->
+            <div class="bg-white rounded-xl p-6 border border-slate-200">
+              <h3 class="font-semibold mb-4">🛠️ Anbefalede værktøjer</h3>
+              <div class="space-y-2">
+                <a href="#" class="flex items-center gap-3 p-3 rounded-lg hover:bg-slate-50 transition-colors">
+                  <span class="text-xl">📅</span>
+                  <div>
+                    <div class="font-medium text-sm">Calendly</div>
+                    <div class="text-xs text-slate-500">Book samtaler automatisk</div>
+                  </div>
+                </a>
+                <a href="#" class="flex items-center gap-3 p-3 rounded-lg hover:bg-slate-50 transition-colors">
+                  <span class="text-xl">🌐</span>
+                  <div>
+                    <div class="font-medium text-sm">Carrd</div>
+                    <div class="text-xs text-slate-500">Simpel salgsside</div>
+                  </div>
+                </a>
+                <a href="#" class="flex items-center gap-3 p-3 rounded-lg hover:bg-slate-50 transition-colors">
+                  <span class="text-xl">💳</span>
+                  <div>
+                    <div class="font-medium text-sm">Stripe</div>
+                    <div class="text-xs text-slate-500">Modtag betalinger</div>
+                  </div>
+                </a>
+              </div>
+            </div>
+
+            <!-- Bonus -->
+            <div class="bg-gradient-to-br from-violet-500 to-indigo-500 rounded-xl p-6 text-white">
+              <h3 class="font-semibold mb-4">🎁 Bonus materialer</h3>
+              <div class="space-y-2">
+                <a href="#" class="flex items-center gap-3 p-3 rounded-lg bg-white/10 hover:bg-white/20 transition-colors">
+                  <span class="text-xl">📋</span>
+                  <div>
+                    <div class="font-medium text-sm">50 Hook-idéer</div>
+                    <div class="text-xs text-white/70">Copy-paste hooks</div>
+                  </div>
+                </a>
+                <a href="#" class="flex items-center gap-3 p-3 rounded-lg bg-white/10 hover:bg-white/20 transition-colors">
+                  <span class="text-xl">📆</span>
+                  <div>
+                    <div class="font-medium text-sm">30-dages content kalender</div>
+                    <div class="text-xs text-white/70">Hvad du skal poste</div>
+                  </div>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SPØRGSMÅL PAGE -->
+      <div id="page-spoergsmaal" class="page">
+        <div class="max-w-4xl">
+          <h1 class="text-2xl font-bold mb-2">💬 Spørgsmål</h1>
+          <p class="text-slate-600 mb-8">Stil spørgsmål mellem vores calls — jeg svarer inden for 24 timer</p>
+
+          <!-- Ask question -->
+          <div class="bg-white rounded-xl p-6 border border-slate-200 mb-6">
+            <h3 class="font-semibold mb-4">Stil et nyt spørgsmål</h3>
+            <textarea class="w-full border border-slate-200 rounded-xl p-4 h-32 resize-none focus:outline-none focus:border-violet-400" placeholder="Skriv dit spørgsmål her..."></textarea>
+            <div class="flex justify-end mt-3">
+              <button class="bg-violet-600 text-white px-6 py-2 rounded-lg font-medium hover:bg-violet-700 transition-colors">
+                Send spørgsmål
+              </button>
+            </div>
+          </div>
+
+          <!-- Previous questions -->
+          <div class="space-y-4">
+            <h3 class="font-semibold">Tidligere spørgsmål</h3>
+
+            <div class="bg-white rounded-xl border border-slate-200 overflow-hidden">
+              <div class="p-4 bg-slate-50 border-b border-slate-100">
+                <div class="flex items-center gap-2 text-sm text-slate-500 mb-2">
+                  <span>Dig</span>
+                  <span>•</span>
+                  <span>2 dage siden</span>
+                </div>
+                <p class="font-medium">Hvordan skal jeg prissætte hvis jeg ikke har testimonials endnu?</p>
+              </div>
+              <div class="p-4">
+                <div class="flex items-center gap-2 text-sm text-slate-500 mb-2">
+                  <div class="w-6 h-6 bg-violet-100 rounded-full flex items-center justify-center text-xs">O</div>
+                  <span>Oliver</span>
+                  <span>•</span>
+                  <span>2 dage siden</span>
+                </div>
+                <p class="text-slate-700">God spørgsmål! Start med en "founding member" pris der er 30-40% lavere end din target-pris. Forklar at det er en special pris for de første 3 kunder fordi du vil have feedback og testimonials. Det fjerner risikoen for dem og giver dig social proof. Når du har 2-3 testimonials, hæver du til fuld pris. 💪</p>
+              </div>
+            </div>
+
+            <div class="bg-white rounded-xl border border-slate-200 overflow-hidden">
+              <div class="p-4 bg-slate-50 border-b border-slate-100">
+                <div class="flex items-center gap-2 text-sm text-slate-500 mb-2">
+                  <span>Dig</span>
+                  <span>•</span>
+                  <span>5 dage siden</span>
+                </div>
+                <p class="font-medium">Hvad hvis nogen siger de ikke har råd?</p>
+              </div>
+              <div class="p-4">
+                <div class="flex items-center gap-2 text-sm text-slate-500 mb-2">
+                  <div class="w-6 h-6 bg-violet-100 rounded-full flex items-center justify-center text-xs">O</div>
+                  <span>Oliver</span>
+                  <span>•</span>
+                  <span>5 dage siden</span>
+                </div>
+                <p class="text-slate-700">"Ikke har råd" betyder ofte "jeg ser ikke værdien endnu". Spørg: "Hvad ville det være værd for dig at have 3 betalende kunder om måneden?" Hvis de virkelig ikke har pengene, kan du tilbyde en betalingsplan (2x betalinger). Men lav aldrig store rabatter — det devaluerer dit arbejde.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <script>
+    function showPage(pageId) {
+      // Hide all pages
+      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+      // Show target page
+      document.getElementById('page-' + pageId).classList.add('active');
+      // Update sidebar
+      document.querySelectorAll('.sidebar-item').forEach(item => {
+        item.classList.remove('active');
+        if (item.dataset.page === pageId) item.classList.add('active');
+      });
+    }
+
+    function toggleModule(el) {
+      const content = el.querySelector('.module-content');
+      const arrow = el.querySelector('.module-arrow');
+      if (content) {
+        content.classList.toggle('hidden');
+        arrow.classList.toggle('rotate-180');
+      }
+    }
+  </script>
+</body>
+</html>
